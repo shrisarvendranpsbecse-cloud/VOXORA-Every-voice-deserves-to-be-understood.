@@ -79,10 +79,10 @@ export function highlightTermsInText(text: string, terms: Term[]): Array<{ text:
 
 export function getLanguageLabel(code: string): string {
   const map: Record<string, string> = {
-    'en-IN': 'English (India)',
-    'ta-IN': 'Tamil (India)',
-    'en-US': 'English (US)',
-    'en-GB': 'English (UK)',
+    'en-IN': 'English',
+    'ta-IN': 'Tamil',
+    'en-US': 'English',
+    'en-GB': 'English',
   };
   return map[code] || code;
 }
@@ -99,8 +99,6 @@ export const SUPPORTED_SUBJECTS = [
 ];
 
 export const SUPPORTED_LANGUAGES = [
-  { code: 'en-IN', label: 'English (India)' },
-  { code: 'ta-IN', label: 'Tamil (India)' },
-  { code: 'en-US', label: 'English (US)' },
-  { code: 'en-GB', label: 'English (UK)' },
+  { code: 'en-IN', label: 'English' },
+  { code: 'ta-IN', label: 'Tamil' },
 ];

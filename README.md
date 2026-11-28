@@ -333,3 +333,16 @@ This project is licensed under the MIT License. See the `LICENSE` file for detai
   <br/><br/>
   <i>Making classrooms more accessible, one voice at a time.</i>
 </p>.
+
+
+---
+
+## 🛠️ Fixed Issues in Version 2
+
+| Issue | Improvement | Status |
+|---|---|---|
+| Audio upload without visible transcript | Integrated `POST /api/upload/transcribe` with `faster-whisper` (`.venv-whisper`) & Windows offline `.wav` fallback, rendering timestamped segments | Verified |
+| Missing terminology highlighting | Connected uploaded & live transcripts with `terminologyService.ts` and clickable definition modals | Verified |
+| Weak frontend interaction | Redesigned UI with VOXORA Navy/Teal/Purple theme, SVG brand symbol, and clear pipeline states | Verified |
+| Language handling limitations | Restricted UI to English (`en-IN`) and Tamil (`ta-IN`) modes with Tamil-safe guard | Verified |
+| Database limitations | Backed up SQLite (`classvoice.db.v1.bak`); MySQL (`voxora_v2`) setup documented (requires local root password) | Blocked (needs local MySQL password) |

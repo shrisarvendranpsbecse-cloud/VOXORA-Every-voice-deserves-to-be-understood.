@@ -20,7 +20,8 @@ export interface TranscriptionResult {
 
 async function tryFasterWhisper(audioPath: string, language?: string): Promise<TranscriptionResult | null> {
   const scriptPath = path.join(__dirname, '../../scripts/transcribe.py');
-  const pythonBins = process.platform === 'win32' ? ['py', 'python'] : ['python3', 'python'];
+  const venvPython = path.join(__dirname, '../../../.venv-whisper/Scripts/python.exe');
+  const pythonBins = process.platform === 'win32' ? [venvPython, 'py', 'python'] : ['python3', 'python'];
 
   for (const bin of pythonBins) {
     try {
@@ -77,7 +78,15 @@ export async function transcribeAudioFile(audioPath: string, language?: string):
     return whisperResult;
   }
 
-  // 2. Fallback on Windows for .wav files using built-in System.Speech.Recognition
+  // 2. Fallback on Windows for .wav files ONLY when language is English
+  const isTamil = language && language.toLowerCase().startsWith('ta');
+  if (isTamil) {
+    throw new Error(
+      'Tamil audio transcription requires faster-whisper (.venv-whisper). ' +
+      'Windows built-in SpeechRecognitionEngine only supports English (en-US) and cannot transcribe Tamil.'
+    );
+  }
+
   const ext = path.extname(audioPath).toLowerCase();
   if (process.platform === 'win32' && ext === '.wav') {
     return await tryWindowsSpeech(audioPath);

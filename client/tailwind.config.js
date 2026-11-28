@@ -9,21 +9,30 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-        }
+          50: '#f0f4ff',
+          100: '#e0e9ff',
+          200: '#c7d6fe',
+          300: '#a5b9fc',
+          400: '#7e93f8',
+          500: '#4f63e7',
+          600: '#1e3a8a', // Deep Navy Primary
+          700: '#172554', // Deeper Navy
+          800: '#0f172a',
+          900: '#090e1a',
+        },
+        teal: {
+          500: '#14b8a6',
+          600: '#0d9488', // Secondary Teal
+          700: '#0f766e',
+        },
+        purple: {
+          500: '#8b5cf6', // Accent Soft Purple
+          600: '#7c3aed',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-      }
+      },
     },
   },
   plugins: [],
