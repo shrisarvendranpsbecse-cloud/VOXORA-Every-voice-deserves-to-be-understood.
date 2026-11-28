@@ -10,6 +10,9 @@ import { termRouter } from './routes/term';
 import { correctionRouter } from './routes/correction';
 import { userRouter } from './routes/user';
 import { uploadRouter } from './routes/upload';
+import { recordingRouter } from './routes/recording';
+import { noteRouter } from './routes/note';
+import { socialRouter } from './routes/social';
 import { registerSocketHandlers } from './services/socketService';
 import { seedTerms } from './services/termSeed';
 
@@ -39,6 +42,9 @@ app.use('/api/bookmarks', bookmarkRouter);
 app.use('/api/terms', termRouter);
 app.use('/api/corrections', correctionRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/recordings', recordingRouter);
+app.use('/api/notes', noteRouter);
+app.use('/api/social', socialRouter);
 
 // Health
 app.get('/api/health', (_req, res) => {

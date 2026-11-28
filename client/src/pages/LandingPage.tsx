@@ -26,6 +26,15 @@ export default function LandingPage({ darkMode, setDarkMode }: Props) {
             <Link to="/student" className="hidden sm:inline-block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-teal-600">
               Student
             </Link>
+            <Link to="/studio" className="hidden sm:inline-block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-teal-600">
+              Studio
+            </Link>
+            <Link to="/library" className="hidden sm:inline-block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-purple-600">
+              Library
+            </Link>
+            <Link to="/social" className="hidden sm:inline-block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-brand-600">
+              Groups
+            </Link>
             <Link to="/test" className="text-sm text-teal-600 dark:text-teal-400 hover:underline font-medium">
               Audio Test
             </Link>

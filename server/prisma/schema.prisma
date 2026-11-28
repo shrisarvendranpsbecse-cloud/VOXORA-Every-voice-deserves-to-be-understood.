@@ -73,3 +73,81 @@ model Correction {
   classroom    Classroom @relation(fields: [classroomId], references: [id])
   createdAt    DateTime  @default(now())
 }
+
+// ── VOXORA V2 MODELS ──
+
+model Recording {
+  id             String   @id @default(uuid())
+  title          String
+  filename       String
+  url            String
+  duration       Int      @default(0) // seconds
+  mimeType       String   @default("audio/webm")
+  type           String   @default("personal") // classroom | personal | study
+  isPrivate      Boolean  @default(true)
+  ownerId        String
+  classroomId    String?
+  transcriptText String?
+  createdAt      DateTime @default(now())
+}
+
+model LectureNote {
+  id              String   @id @default(uuid())
+  title           String
+  subject         String
+  overview        String
+  conceptsJson    String   // JSON array of strings
+  definitionsJson String   // JSON array of { term, definition }
+  terminologyJson String   // JSON array of strings
+  summary         String
+  status          String   @default("draft") // draft | published
+  isPrivate       Boolean  @default(true)
+  ownerId         String
+  classroomId     String?
+  recordingId     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model FriendRequest {
+  id         String   @id @default(uuid())
+  senderId   String
+  receiverId String
+  status     String   @default("pending") // pending | accepted | rejected
+  createdAt  DateTime @default(now())
+}
+
+model StudyGroup {
+  id        String   @id @default(uuid())
+  name      String
+  creatorId String
+  createdAt DateTime @default(now())
+}
+
+model StudyGroupMember {
+  id        String   @id @default(uuid())
+  groupId   String
+  userId    String
+  role      String   @default("member") // admin | member
+  status    String   @default("invited") // invited | accepted
+  createdAt DateTime @default(now())
+}
+
+model SharedResource {
+  id            String   @id @default(uuid())
+  resourceType  String   // note | recording
+  resourceId    String
+  ownerId       String
+  targetUserId  String?
+  targetGroupId String?
+  createdAt     DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // friend_request | group_invite | note_published | shared
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
