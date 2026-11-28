@@ -15,6 +15,10 @@ classroomRouter.post('/', async (req, res) => {
     if (!title || !subject || !teacherId) {
       return res.status(400).json({ error: 'title, subject, and teacherId are required' });
     }
+    const teacher = await prisma.user.findUnique({ where: { id: teacherId } });
+    if (!teacher) {
+      return res.status(401).json({ error: 'Teacher user not found. Please sign in again.' });
+    }
     let code = generateCode();
     // Ensure uniqueness
     while (await prisma.classroom.findUnique({ where: { code } })) {

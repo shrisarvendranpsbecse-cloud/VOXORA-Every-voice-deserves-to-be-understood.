@@ -157,6 +157,13 @@ export default function TeacherDashboard({ darkMode, setDarkMode }: Props) {
     setSetupError('')
     try {
       let userId = session.userId
+      if (userId) {
+        try {
+          await api.getUser(userId)
+        } catch {
+          userId = undefined
+        }
+      }
       if (!userId) {
         const user = await api.createUser(displayName, 'teacher') as any
         userId = user.id
