@@ -75,6 +75,10 @@ export default function LandingPage({ darkMode, setDarkMode }: Props) {
             <BookOpen className="w-5 h-5 text-teal-600" />
             Start Learning
           </Link>
+          <a href="/voxora-extension.zip" download="voxora-extension.zip" className="btn-secondary text-lg px-6 py-3.5 border-purple-200 hover:border-purple-400 active:scale-[0.98] transition-transform">
+            <Upload className="w-5 h-5 text-purple-600 rotate-180" />
+            Download Extension
+          </a>
         </div>
       </section>
 

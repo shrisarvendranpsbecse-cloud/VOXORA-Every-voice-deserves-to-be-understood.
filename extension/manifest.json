@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "VOXORA – Teacher Live Lecture Companion",
+  "version": "2.0.0",
+  "description": "Pair with an active VOXORA classroom and stream live captions from your device microphone.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VOXORA Live Lecture"
+  },
+  "permissions": []
+}

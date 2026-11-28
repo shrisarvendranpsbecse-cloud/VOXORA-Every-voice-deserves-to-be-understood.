@@ -2,10 +2,10 @@ import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Upload, Mic, AlertCircle, CheckCircle2,
-  ChevronLeft, FileAudio, Moon, Sun, Info, Volume2, Loader2, Clock, BookOpen
+  ChevronLeft, FileAudio, Moon, Sun, Info, Volume2, Loader2, Clock, BookOpen, Download
 } from 'lucide-react'
 import { api } from '../lib/api'
-import { highlightTermsInText, SUPPORTED_SUBJECTS, SUPPORTED_LANGUAGES } from '../lib/utils'
+import { highlightTermsInText, SUPPORTED_SUBJECTS, SUPPORTED_LANGUAGES, downloadTextFile, segmentsToVtt } from '../lib/utils'
 import type { Term } from '../types'
 
 interface Props { darkMode: boolean; setDarkMode: (v: boolean) => void }
@@ -236,6 +236,31 @@ export default function AudioTestPage({ darkMode, setDarkMode }: Props) {
                 Engine: {transcriptionResult.engine}
               </span>
             </div>
+
+            {transcriptionResult.segments.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {uploadResult?.url && (
+                  <a href={uploadResult.url} download={uploadResult.originalName || 'lecture_audio.wav'} className="btn-secondary text-xs py-1.5 px-3">
+                    <Download className="w-3.5 h-3.5" /> Download Audio
+                  </a>
+                )}
+                <button
+                  onClick={() => {
+                    const txt = transcriptionResult.segments.map(s => `[${s.start.toFixed(1)}s - ${s.end.toFixed(1)}s] ${s.text}`).join('\n')
+                    downloadTextFile('voxora_transcript.txt', txt)
+                  }}
+                  className="btn-secondary text-xs py-1.5 px-3"
+                >
+                  <Download className="w-3.5 h-3.5" /> Download (.TXT)
+                </button>
+                <button
+                  onClick={() => downloadTextFile('voxora_transcript.vtt', segmentsToVtt(transcriptionResult.segments), 'text/vtt;charset=utf-8')}
+                  className="btn-secondary text-xs py-1.5 px-3"
+                >
+                  <Download className="w-3.5 h-3.5" /> Download (.VTT)
+                </button>
+              </div>
+            )}
 
             {transcriptionResult.segments.length === 0 ? (
               <div className="p-4 bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-300 rounded-xl text-sm flex items-center gap-2">

@@ -102,3 +102,36 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'en-IN', label: 'English' },
   { code: 'ta-IN', label: 'Tamil' },
 ];
+
+export function downloadTextFile(filename: string, content: string, mimeType = 'text/plain;charset=utf-8') {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function formatVttTime(seconds: number): string {
+  const hrs = Math.floor(seconds / 3600);
+  const mins = Math.floor((seconds % 3600) / 60);
+  const secs = Math.floor(seconds % 60);
+  const ms = Math.round((seconds - Math.floor(seconds)) * 1000);
+  return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+}
+
+export function segmentsToVtt(segments: Array<{ start?: number; end?: number; text: string }>): string {
+  const lines = ['WEBVTT', ''];
+  segments.forEach((seg, idx) => {
+    const start = seg.start ?? idx * 3;
+    const end = seg.end ?? start + 3;
+    lines.push(`${idx + 1}`);
+    lines.push(`${formatVttTime(start)} --> ${formatVttTime(end)}`);
+    lines.push(seg.text);
+    lines.push('');
+  });
+  return lines.join('\n');
+}
