@@ -50,18 +50,19 @@ Designed with English and Tamil classroom environments in mind. Language recogni
 Provide readable captions and a student-friendly interface for accessing classroom content.
 
 ---
-
 ## 🖥️ Application Preview
 
-> Add your actual application screenshots to the `assets` folder and replace these placeholders.
+Explore the different interfaces of VOXORA.
 
-| Landing Page | Teacher Dashboard |
+| Application Module | Description |
 |---|---|
-| ![VOXORA Landing Page](assets/landing-page.png) | ![VOXORA Teacher Dashboard](assets/teacher-dashboard.png) |
+| 🏠 **Landing Page** | Introduction to VOXORA and its accessibility mission. |
+| 👨‍🏫 **Teacher Dashboard** | Create classrooms and manage lecture sessions. |
+| 🎓 **Student Dashboard** | Access classroom captions and learning content. |
+| 🎙️ **Audio Transcription** | Upload audio and view generated transcripts with highlighted academic terminology. |
 
-| Student Dashboard | Audio Transcription |
-|---|---|
-| ![VOXORA Student Dashboard](assets/student-dashboard.png) | ![VOXORA Audio Transcription](assets/audio-transcription.png) |
+> 📸 Application screenshots will be added here as development progresses.
+
 
 ---
 
