@@ -1,0 +1,75 @@
+// ClassVoice Prisma Schema – SQLite
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String      @id @default(uuid())
+  displayName String
+  role        String      // "teacher" | "student"
+  createdAt   DateTime    @default(now())
+  classrooms  Classroom[]
+  bookmarks   Bookmark[]
+  corrections Correction[]
+}
+
+model Classroom {
+  id          String       @id @default(uuid())
+  code        String       @unique
+  title       String
+  subject     String
+  language    String       @default("en-IN")
+  status      String       @default("active") // active | ended
+  teacherId   String
+  teacher     User         @relation(fields: [teacherId], references: [id])
+  createdAt   DateTime     @default(now())
+  endedAt     DateTime?
+  transcripts Transcript[]
+  corrections Correction[]
+}
+
+model Transcript {
+  id          String     @id @default(uuid())
+  classroomId String
+  classroom   Classroom  @relation(fields: [classroomId], references: [id])
+  text        String
+  timestamp   DateTime   @default(now())
+  confidence  Float?
+  status      String     @default("ok") // ok | needs_review | corrected | important
+  bookmarks   Bookmark[]
+}
+
+model Bookmark {
+  id           String     @id @default(uuid())
+  studentId    String
+  student      User       @relation(fields: [studentId], references: [id])
+  transcriptId String
+  transcript   Transcript @relation(fields: [transcriptId], references: [id])
+  note         String?
+  createdAt    DateTime   @default(now())
+}
+
+model Term {
+  id         String  @id @default(uuid())
+  term       String
+  definition String
+  subject    String
+  verified   Boolean @default(true)
+}
+
+model Correction {
+  id           String    @id @default(uuid())
+  originalTerm String
+  correctedTerm String
+  teacherId    String
+  teacher      User      @relation(fields: [teacherId], references: [id])
+  classroomId  String
+  classroom    Classroom @relation(fields: [classroomId], references: [id])
+  createdAt    DateTime  @default(now())
+}
